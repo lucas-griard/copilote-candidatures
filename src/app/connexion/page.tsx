@@ -1,0 +1,81 @@
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+
+async function envoyerLien(formData: FormData) {
+  "use server";
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) redirect("/connexion?erreur=email");
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithOtp({ email });
+  if (error) redirect(`/connexion?erreur=${error.status === 429 ? "limite" : "envoi"}`);
+
+  // L'adresse email n'est volontairement pas mise dans l'URL.
+  redirect("/connexion?envoye=1");
+}
+
+const erreurs: Record<string, string> = {
+  email: "Cette adresse email ne semble pas valide.",
+  limite: "Trop de demandes pour le moment. Réessaie dans quelques minutes.",
+  envoi: "L'envoi du lien a échoué. Réessaie dans un instant.",
+  lien: "Ce lien n'est plus valable. Demande-en un nouveau ci-dessous.",
+};
+
+async function Message({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const p = await searchParams;
+  if (p.envoye) {
+    return (
+      <p role="status" className="rounded-xl bg-citron px-4 py-3 text-sm font-bold">
+        Lien envoyé ! Ouvre ta boîte mail et clique dessus (pense aux spams). Il fonctionne
+        depuis n&apos;importe quel appareil.
+      </p>
+    );
+  }
+  const message = typeof p.erreur === "string" ? erreurs[p.erreur] : undefined;
+  if (!message) return null;
+  return (
+    <p role="alert" className="rounded-xl border border-marine px-4 py-3 text-sm font-bold">
+      {message}
+    </p>
+  );
+}
+
+export default function Connexion({ searchParams }: PageProps<"/connexion">) {
+  return (
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 px-5 py-10">
+      <div>
+        <h1 className="font-serif text-4xl leading-tight">Copilote de candidatures</h1>
+        <p className="mt-2 text-brume">
+          Connecte-toi avec ton adresse email : tu reçois un lien, sans mot de passe à retenir.
+        </p>
+      </div>
+
+      <Suspense fallback={null}>
+        <Message searchParams={searchParams} />
+      </Suspense>
+
+      <form action={envoyerLien} className="flex flex-col gap-4 rounded-2xl bg-blanc p-6 shadow-carte">
+        <label htmlFor="email" className="text-sm font-bold">
+          Adresse email
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          inputMode="email"
+          placeholder="prenom.nom@exemple.fr"
+          className="min-h-12 rounded-xl border border-filet bg-blanc px-4 text-base outline-none focus:border-marine focus:ring-2 focus:ring-marine/20"
+        />
+        <button
+          type="submit"
+          className="min-h-12 rounded-xl bg-marine px-4 text-base font-bold text-blanc"
+        >
+          Recevoir mon lien de connexion
+        </button>
+      </form>
+    </main>
+  );
+}

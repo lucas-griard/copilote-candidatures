@@ -25,7 +25,11 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 
 ## Jalon 1 — Connexion + bibliothèque d'expériences (CRUD)
 
-- [ ] Schéma de base (validation de Lucas requise), RLS, lien magique, CRUD, données fictives
+- [x] 1.1 Script SQL experiences (+ test user_id/RLS), poussé
+- [~] 1.2 Lucas : SQL exécuté dans Supabase (RLS non vérifiée à la main : testée en 1.5) ; reste : URL de connexion + modèle d'email
+- [~] 1.3 Connexion lien magique + navigation (code poussé ; à tester une fois l'URL et le modèle d'email réglés)
+- [ ] 1.4 CRUD expériences
+- [ ] 1.5 Données fictives + test d'isolation entre deux comptes (inclut la vérification RLS)
 
 ## Jalon 2 — Ajout d'offre + extraction
 
@@ -52,5 +56,6 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 - Dépôt privé tant que Lucas ne l'a pas relu.
 - Test automatique : aucune table sans `user_id` ni RLS.
 - Polices : pas de next/font/google (inaccessible depuis l'espace de travail de Claude) ; paquet npm ou fichiers locaux après le choix du design.
+- Connexion : méthode « token_hash » (le lien marche d'un appareil à l'autre) ; inscriptions à désactiver dans Supabase après la création du compte de Lucas.
 - Rappel : acheter 5 € de crédit API (console Anthropic) avant le jalon 2 ; le compte est à 0 $.
 - Logs : métadonnées uniquement, jamais de texte d'offre ou d'expérience.
