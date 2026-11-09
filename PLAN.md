@@ -26,9 +26,9 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 ## Jalon 1 — Connexion + bibliothèque d'expériences (CRUD)
 
 - [x] 1.1 Script SQL experiences (+ test user_id/RLS), poussé
-- [~] 1.2 Lucas : SQL exécuté dans Supabase (RLS non vérifiée à la main : testée en 1.5) ; reste : URL de connexion + modèle d'email
-- [~] 1.3 Connexion lien magique + navigation (code poussé ; à tester une fois l'URL et le modèle d'email réglés)
-- [ ] 1.4 CRUD expériences
+- [x] 1.2 Lucas : SQL exécuté dans Supabase (RLS non vérifiée à la main : testée en 1.5) ; reste : URL de connexion + modèle d'email
+- [x] 1.3 Connexion lien magique + navigation (testée en ligne par Lucas)
+- [~] 1.4 CRUD expériences (code poussé : liste, création, modification, suppression ; à tester en ligne)
 - [ ] 1.5 Données fictives + test d'isolation entre deux comptes (inclut la vérification RLS)
 
 ## Jalon 2 — Ajout d'offre + extraction
