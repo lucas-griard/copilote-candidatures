@@ -1,0 +1,54 @@
+# PLAN — Copilote de candidatures
+
+Légende : [ ] à faire · [~] en cours · [x] fait
+
+Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par le bas.
+
+## Décisions validées
+
+- Je code, Lucas déploie (GitHub -> Vercel automatique).
+- Plafond API : 1 €/jour.
+- Pas de CV en V1.
+- Les 3 ambiances de design sont proposées et choisies avant le jalon 1.
+
+## Jalon 0 — Mise en place
+
+- [~] 0.1 Dépôt local : CLAUDE.md, PLAN.md, .gitignore, premier commit
+- [ ] 0.2 Comptes : GitHub, Supabase, Vercel, console Anthropic
+- [ ] 0.3 Projet Next.js + TypeScript + Tailwind
+- [ ] 0.4 Supabase + variables d'environnement
+- [ ] 0.5 GitHub (privé) + Vercel + première page en ligne
+
+## Choix du design (avant jalon 1)
+
+- [ ] 3 ambiances proposées (palette, typo, carte exemple) — Lucas choisit
+
+## Jalon 1 — Connexion + bibliothèque d'expériences (CRUD)
+
+- [ ] Schéma de base (validation de Lucas requise), RLS, lien magique, CRUD, données fictives
+
+## Jalon 2 — Ajout d'offre + extraction
+
+- [ ] Saisie du texte, extraction (entreprise, poste, compétences, deadline, langue), plafond de dépense
+
+## Jalon 3 — Matching + écarts
+
+- [ ] Classement, explications, compétences manquantes, tests « zéro invention »
+
+## Jalon 4 — Réponses et lettres
+
+- [ ] Génération avec sources, limite de mots, langue au choix, validation manuelle
+
+## Jalon 5 — Pipeline
+
+- [ ] Statuts, dates, notes, relance J+7 après « Postulé »
+
+## Jalon 6 — Finitions
+
+- [ ] Mobile, design final, mode démo, suppression du compte et des données, déploiement final
+
+## Journal des décisions prises sans demander
+
+- Dépôt privé tant que Lucas ne l'a pas relu.
+- Test automatique : aucune table sans `user_id` ni RLS.
+- Logs : métadonnées uniquement, jamais de texte d'offre ou d'expérience.

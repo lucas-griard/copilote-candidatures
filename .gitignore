@@ -1,0 +1,22 @@
+# Secrets : ne jamais commiter
+.env
+.env.local
+.env.*.local
+
+# Dépendances et builds
+node_modules/
+.next/
+out/
+build/
+coverage/
+
+# Vercel
+.vercel/
+
+# Système / éditeur
+.DS_Store
+*.log
+npm-debug.log*
+.idea/
+.vscode/
+*.pem
