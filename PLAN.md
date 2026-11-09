@@ -11,13 +11,13 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 - Pas de CV en V1.
 - Les 3 ambiances de design sont proposées et choisies avant le jalon 1.
 
-## Jalon 0 — Mise en place
+## Jalon 0 — Mise en place (TERMINÉ le 9 nov. 2026)
 
 - [x] 0.1 Dépôt local : CLAUDE.md, PLAN.md, .gitignore, premier commit
 - [x] 0.2 Comptes : GitHub (lucas-griard), Supabase, Vercel, console Anthropic (0 $ de crédit : achat de 5 € avant le jalon 2)
 - [x] 0.3 Projet Next.js + TypeScript + Tailwind (lint et build OK)
-- [ ] 0.4 Supabase + variables d'environnement
-- [ ] 0.5 GitHub (privé) + Vercel + première page en ligne
+- [x] 0.4 Supabase (région UE) + variables d'environnement
+- [x] 0.5 GitHub (privé) + Vercel + première page en ligne (« Base de données connectée » vérifié en ligne)
 
 ## Choix du design (avant jalon 1)
 
@@ -51,4 +51,6 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 
 - Dépôt privé tant que Lucas ne l'a pas relu.
 - Test automatique : aucune table sans `user_id` ni RLS.
+- Polices : pas de next/font/google (inaccessible depuis l'espace de travail de Claude) ; paquet npm ou fichiers locaux après le choix du design.
+- Rappel : acheter 5 € de crédit API (console Anthropic) avant le jalon 2 ; le compte est à 0 $.
 - Logs : métadonnées uniquement, jamais de texte d'offre ou d'expérience.
