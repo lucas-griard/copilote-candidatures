@@ -1,33 +1,41 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 
-// Vérifie côté serveur que Supabase répond. N'expose aucune valeur au navigateur.
-async function supabaseStatus(): Promise<"ok" | "ko" | "non-configure"> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return "non-configure";
+// Vérifie côté serveur que Supabase répond. N'expose aucune valeur au navigateur :
+// seul un message court (et un code HTTP éventuel) est affiché.
+async function supabaseStatus(): Promise<string> {
+  const brute = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
+  if (!brute || !key) return "Base de données non configurée";
+
+  let base: URL;
   try {
-    const res = await fetch(`${url}/auth/v1/health`, {
+    base = new URL(brute);
+  } catch {
+    return "Base de données : l'adresse du projet n'est pas une URL valide";
+  }
+  if (!base.hostname.endsWith(".supabase.co")) {
+    return "Base de données : l'adresse ne ressemble pas à https://xxxx.supabase.co";
+  }
+
+  try {
+    const res = await fetch(`${base.origin}/auth/v1/health`, {
       headers: { apikey: key },
       cache: "no-store",
       signal: AbortSignal.timeout(5000),
     });
-    return res.ok ? "ok" : "ko";
+    return res.ok
+      ? "Base de données connectée"
+      : `Base de données injoignable (réponse HTTP ${res.status})`;
   } catch {
-    return "ko";
+    return "Base de données injoignable (pas de réponse du serveur)";
   }
 }
 
-const libelles = {
-  ok: "Base de données connectée",
-  ko: "Base de données injoignable",
-  "non-configure": "Base de données non configurée",
-} as const;
-
 async function StatutBase() {
   await connection(); // exécuté à chaque visite, jamais figé au build
-  const statut = await supabaseStatus();
-  return <p className="mt-6 text-sm text-zinc-500">{libelles[statut]}</p>;
+  const message = await supabaseStatus();
+  return <p className="mt-6 text-sm text-zinc-500">{message}</p>;
 }
 
 export default function Home() {
