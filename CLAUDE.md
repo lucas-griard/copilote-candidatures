@@ -50,7 +50,7 @@ Connexion Gmail, envoi automatique de candidatures, préparation d'entretien, st
 - `npm run dev` : lancer l'appli en local (http://localhost:3000)
 - `npm run build` : vérifier que le projet compile (à lancer avant chaque push)
 - `npm run lint` : vérifier la qualité du code
-- `npm test` : tests (ajoutés au jalon 1)
+- `npm test` : tests automatiques (schéma SQL : user_id + RLS sur chaque table)
 
 ## Attention : version de Next.js
 
