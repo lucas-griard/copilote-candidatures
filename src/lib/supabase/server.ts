@@ -1,14 +1,15 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
+import { supabaseKey, supabaseUrl } from "@/lib/supabase/env";
 
 // Client Supabase côté serveur : lit et écrit la session dans les cookies.
 // Il utilise la clé publique ; c'est la sécurité par ligne (RLS) qui protège les données.
 export async function createClient() {
   const cookieStore = await cookies();
   return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    supabaseUrl(),
+    supabaseKey(),
     {
       cookies: {
         getAll: () => cookieStore.getAll(),

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { supabaseKey, supabaseUrl } from "@/lib/supabase/env";
 
 // S'exécute avant chaque page : rafraîchit la session et renvoie vers /connexion
 // toute personne non connectée. C'est la première barrière ; la RLS est la seconde.
@@ -7,8 +8,8 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    supabaseUrl(),
+    supabaseKey(),
     {
       cookies: {
         getAll: () => request.cookies.getAll(),
