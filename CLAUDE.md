@@ -46,4 +46,16 @@ Connexion Gmail, envoi automatique de candidatures, préparation d'entretien, st
 
 ## Commandes utiles
 
-À compléter au jalon 0.3 (installation, `npm run dev`, `npm run build`, `npm run lint`, `npm test`).
+- `npm install` : installer les dépendances
+- `npm run dev` : lancer l'appli en local (http://localhost:3000)
+- `npm run build` : vérifier que le projet compile (à lancer avant chaque push)
+- `npm run lint` : vérifier la qualité du code
+- `npm test` : tests (ajoutés au jalon 1)
+
+## Attention : version de Next.js
+
+Cette version de Next.js (16.x) diffère de ce que connaît Claude. Avant d'écrire du code Next.js, lire le guide concerné dans `node_modules/next/dist/docs/` (voir AGENTS.md).
+
+## Polices
+
+Pas de `next/font/google` pour l'instant (inaccessible depuis l'espace de travail de Claude). Polices choisies après validation du design ; on utilisera un paquet npm (fontsource) ou des fichiers locaux.

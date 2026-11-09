@@ -20,3 +20,7 @@ npm-debug.log*
 .idea/
 .vscode/
 *.pem
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

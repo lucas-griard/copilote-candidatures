@@ -13,9 +13,9 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 
 ## Jalon 0 — Mise en place
 
-- [~] 0.1 Dépôt local : CLAUDE.md, PLAN.md, .gitignore, premier commit
-- [ ] 0.2 Comptes : GitHub, Supabase, Vercel, console Anthropic
-- [ ] 0.3 Projet Next.js + TypeScript + Tailwind
+- [x] 0.1 Dépôt local : CLAUDE.md, PLAN.md, .gitignore, premier commit
+- [x] 0.2 Comptes : GitHub (lucas-griard), Supabase, Vercel, console Anthropic (0 $ de crédit : achat de 5 € avant le jalon 2)
+- [x] 0.3 Projet Next.js + TypeScript + Tailwind (lint et build OK)
 - [ ] 0.4 Supabase + variables d'environnement
 - [ ] 0.5 GitHub (privé) + Vercel + première page en ligne
 
