@@ -21,7 +21,7 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 
 ## Choix du design (avant jalon 1)
 
-- [ ] 3 ambiances proposées (palette, typo, carte exemple) — Lucas choisit
+- [x] 3 ambiances proposées — Lucas a choisi B « Marine » (installée dans le projet : couleurs, polices, page d'accueil)
 
 ## Jalon 1 — Connexion + bibliothèque d'expériences (CRUD)
 

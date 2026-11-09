@@ -56,6 +56,16 @@ Connexion Gmail, envoi automatique de candidatures, préparation d'entretien, st
 
 Cette version de Next.js (16.x) diffère de ce que connaît Claude. Avant d'écrire du code Next.js, lire le guide concerné dans `node_modules/next/dist/docs/` (voir AGENTS.md).
 
+## Design : ambiance « Marine » (choisie par Lucas)
+
+Fond clair uniquement. Tokens définis dans `src/app/globals.css` (classes Tailwind `bg-glace`, `text-marine`, `text-brume`, `bg-citron`, `bg-blanc`, `border-filet`, `shadow-carte`).
+
+- Fond Glace #EEF3F7, texte Marine #0F2A43, texte secondaire Brume #4A6076, accent Citron #F2C94C (relances, « Offre »), cartes blanches.
+- Titres : DM Serif Display (`font-serif`). Texte : DM Sans (`font-sans`).
+- Cartes arrondies (rounded-2xl) avec ombre douce ; statuts en pastilles (rounded-full) ; bouton principal Marine, texte blanc, hauteur 48 px minimum.
+- Statut actif : pastille Marine pleine ; « Offre » : Citron ; relance : bandeau Citron.
+- Contrastes de texte >= 4,5:1. Pas de mode sombre.
+
 ## Polices
 
-Pas de `next/font/google` pour l'instant (inaccessible depuis l'espace de travail de Claude). Polices choisies après validation du design ; on utilisera un paquet npm (fontsource) ou des fichiers locaux.
+Auto-hébergées via npm (`@fontsource/dm-sans`, `@fontsource/dm-serif-display`) : pas de `next/font/google` (inaccessible depuis l'espace de travail de Claude).

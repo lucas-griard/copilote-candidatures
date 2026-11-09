@@ -35,22 +35,22 @@ async function supabaseStatus(): Promise<string> {
 async function StatutBase() {
   await connection(); // exécuté à chaque visite, jamais figé au build
   const message = await supabaseStatus();
-  return <p className="mt-6 text-sm text-zinc-500">{message}</p>;
+  return <p className="mt-6 text-sm font-medium text-brume">{message}</p>;
 }
 
 export default function Home() {
   return (
     <main className="flex flex-1 items-center justify-center p-8">
-      <div className="max-w-md text-center">
-        <h1 className="text-3xl font-semibold tracking-tight">
+      <div className="max-w-md rounded-2xl bg-blanc p-8 text-center shadow-carte">
+        <h1 className="font-serif text-4xl leading-tight">
           Copilote de candidatures
         </h1>
-        <p className="mt-3 text-lg text-zinc-600">
+        <p className="mt-3 text-lg text-brume">
           Mise en place en cours. Bientôt : ta bibliothèque d&apos;expériences,
           l&apos;analyse d&apos;offres et le suivi de tes candidatures.
         </p>
         <Suspense
-          fallback={<p className="mt-6 text-sm text-zinc-500">Vérification…</p>}
+          fallback={<p className="mt-6 text-sm font-medium text-brume">Vérification…</p>}
         >
           <StatutBase />
         </Suspense>
