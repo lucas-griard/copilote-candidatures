@@ -56,6 +56,6 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 - Dépôt privé tant que Lucas ne l'a pas relu.
 - Test automatique : aucune table sans `user_id` ni RLS.
 - Polices : pas de next/font/google (inaccessible depuis l'espace de travail de Claude) ; paquet npm ou fichiers locaux après le choix du design.
-- Connexion : méthode « token_hash » (le lien marche d'un appareil à l'autre) ; inscriptions à désactiver dans Supabase après la création du compte de Lucas.
+- Connexion : modèle d'email Supabase non modifiable sans SMTP personnalisé (plan gratuit). On utilise donc la méthode « code » (/auth/callback) : le lien doit être ouvert dans le même navigateur. La route /auth/confirm (token_hash, marche d'un appareil à l'autre) est prête pour quand un SMTP sera branché. Inscriptions à désactiver dans Supabase après la création du compte de Lucas.
 - Rappel : acheter 5 € de crédit API (console Anthropic) avant le jalon 2 ; le compte est à 0 $.
 - Logs : métadonnées uniquement, jamais de texte d'offre ou d'expérience.

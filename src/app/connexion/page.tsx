@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -7,8 +8,17 @@ async function envoyerLien(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) redirect("/connexion?erreur=email");
 
+  // Adresse du site telle que vue par le navigateur (Supabase n'accepte que les adresses
+  // de sa liste « Redirect URLs » ; sinon il renvoie vers la « Site URL »).
+  const h = await headers();
+  const hote = h.get("x-forwarded-host") ?? h.get("host");
+  const protocole = h.get("x-forwarded-proto") ?? "https";
+
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithOtp({ email });
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: `${protocole}://${hote}/auth/callback` },
+  });
   if (error) redirect(`/connexion?erreur=${error.status === 429 ? "limite" : "envoi"}`);
 
   // L'adresse email n'est volontairement pas mise dans l'URL.
@@ -27,8 +37,8 @@ async function Message({ searchParams }: { searchParams: Promise<Record<string, 
   if (p.envoye) {
     return (
       <p role="status" className="rounded-xl bg-citron px-4 py-3 text-sm font-bold">
-        Lien envoyé ! Ouvre ta boîte mail et clique dessus (pense aux spams). Il fonctionne
-        depuis n&apos;importe quel appareil.
+        Lien envoyé ! Ouvre ta boîte mail et clique dessus (pense aux spams). Ouvre-le dans
+        le même navigateur que cette page.
       </p>
     );
   }
