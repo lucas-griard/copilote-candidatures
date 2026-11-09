@@ -19,11 +19,27 @@ async function envoyerLien(formData: FormData) {
     email,
     options: { emailRedirectTo: `${protocole}://${hote}/auth/callback` },
   });
-  if (error) redirect(`/connexion?erreur=${error.status === 429 ? "limite" : "envoi"}`);
+  if (error) {
+    // Le code d'erreur technique n'est pas une donnée personnelle : on l'affiche pour diagnostiquer.
+    const code = error.code ?? String(error.status ?? "inconnu");
+    console.error("Échec de l'envoi du lien de connexion :", code);
+    const type =
+      error.status === 429 || code === "over_email_send_rate_limit" ? "limite" : "envoi";
+    redirect(`/connexion?erreur=${type}&code=${encodeURIComponent(code)}`);
+  }
 
   // L'adresse email n'est volontairement pas mise dans l'URL.
   redirect("/connexion?envoye=1");
 }
+
+// Explications des codes d'erreur Supabase les plus fréquents.
+const detailsCodes: Record<string, string> = {
+  email_address_not_authorized:
+    "L'envoi d'emails gratuit de Supabase n'écrit qu'aux membres de ton organisation Supabase : utilise l'adresse email de ton compte Supabase.",
+  signup_disabled: "Les inscriptions sont désactivées dans Supabase et ce compte n'existe pas encore.",
+  email_provider_disabled: "La connexion par email est désactivée dans Supabase (Sign In / Providers).",
+  over_email_send_rate_limit: "Limite d'envois d'emails atteinte : réessaie dans une heure.",
+};
 
 const erreurs: Record<string, string> = {
   email: "Cette adresse email ne semble pas valide.",
@@ -44,10 +60,13 @@ async function Message({ searchParams }: { searchParams: Promise<Record<string, 
   }
   const message = typeof p.erreur === "string" ? erreurs[p.erreur] : undefined;
   if (!message) return null;
+  const code = typeof p.code === "string" ? p.code : undefined;
   return (
-    <p role="alert" className="rounded-xl border border-marine px-4 py-3 text-sm font-bold">
-      {message}
-    </p>
+    <div role="alert" className="flex flex-col gap-1 rounded-xl border border-marine px-4 py-3 text-sm">
+      <p className="font-bold">{message}</p>
+      {code && detailsCodes[code] && <p>{detailsCodes[code]}</p>}
+      {code && <p className="text-brume">Code technique : {code}</p>}
+    </div>
   );
 }
 
