@@ -24,7 +24,8 @@ export async function appelerIAJson(opts: {
   contenu: string;
   schema: object;
 }): Promise<unknown> {
-  const cle = process.env.GEMINI_API_KEY?.trim();
+  // On retire espaces et guillemets éventuels collés par erreur autour de la clé.
+  const cle = process.env.GEMINI_API_KEY?.trim().replace(/^["']+|["']+$/g, "").trim();
   if (!cle) throw new ErreurIA("cle_absente", "Clé GEMINI_API_KEY absente.");
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modeleIA())}:generateContent`;
@@ -64,7 +65,9 @@ export async function appelerIAJson(opts: {
       // corps illisible : on garde le seul code HTTP
     }
     console.error("Appel IA refusé, code HTTP :", reponse.status, statut);
-    throw new ErreurIA("reponse", `HTTP ${reponse.status}${statut ? ` ${statut}` : ""}`);
+    // Pour une clé refusée, on indique seulement sa longueur et ses 3 premiers caractères (jamais la clé).
+    const aide = /API key/i.test(statut) ? ` [clé reçue : ${cle.length} caractères, commence par « ${cle.slice(0, 3)} »]` : "";
+    throw new ErreurIA("reponse", `HTTP ${reponse.status}${statut ? ` ${statut}` : ""}${aide}`);
   }
 
   try {
