@@ -57,7 +57,7 @@ async function analyser(brut: Brut): Promise<EtatOffre> {
         ? "L'analyse automatique n'est pas configurée. Remplis les champs à la main."
         : e instanceof ErreurIA && e.code === "limite"
           ? "La limite gratuite de l'IA est atteinte pour le moment. Remplis à la main ou réessaie plus tard."
-          : "L'analyse a échoué. Tu peux réessayer ou remplir les champs à la main.";
+          : `L'analyse a échoué (détail : ${e instanceof ErreurIA ? e.message : "inconnu"}). Tu peux réessayer ou remplir les champs à la main.`;
     return { erreurs: { general: message }, valeurs: brut };
   }
 

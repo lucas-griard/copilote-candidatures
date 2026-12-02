@@ -52,8 +52,16 @@ export async function appelerIAJson(opts: {
   if (reponse.status === 429) throw new ErreurIA("limite", "Limite gratuite de l'IA atteinte.");
   if (!reponse.ok) {
     // On ne journalise que le code HTTP, jamais le contenu.
-    console.error("Appel IA refusé, code HTTP :", reponse.status);
-    throw new ErreurIA("reponse", `Erreur de l'IA (${reponse.status}).`);
+    // Le statut Google (ex. NOT_FOUND, INVALID_ARGUMENT) décrit le problème sans contenir tes textes.
+    let statut = "";
+    try {
+      const corps = await reponse.json();
+      if (typeof corps?.error?.status === "string") statut = corps.error.status;
+    } catch {
+      // corps illisible : on garde le seul code HTTP
+    }
+    console.error("Appel IA refusé, code HTTP :", reponse.status, statut);
+    throw new ErreurIA("reponse", `HTTP ${reponse.status}${statut ? ` ${statut}` : ""}`);
   }
 
   try {
