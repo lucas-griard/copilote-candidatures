@@ -57,6 +57,9 @@ export async function appelerIAJson(opts: {
     try {
       const corps = await reponse.json();
       if (typeof corps?.error?.status === "string") statut = corps.error.status;
+      // Message technique de Google (sur le paramètre ou la clé), tronqué.
+      if (typeof corps?.error?.message === "string")
+        statut += ` — ${corps.error.message.replace(/\s+/g, " ").slice(0, 200)}`;
     } catch {
       // corps illisible : on garde le seul code HTTP
     }
