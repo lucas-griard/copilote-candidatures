@@ -18,17 +18,40 @@ export function modeleIA(): string {
   return process.env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
 }
 
-/** Envoie une consigne + un contenu, et renvoie le JSON demandé (non encore validé). */
+const MODELE_SECOURS = "gemini-3.5-flash-lite";
+
+/**
+ * Envoie une consigne + un contenu, et renvoie le JSON demandé (non encore validé).
+ * Si le modèle principal est saturé (503) ou indisponible (404), on tente un modèle de secours.
+ */
 export async function appelerIAJson(opts: {
   consigne: string;
   contenu: string;
   schema: object;
 }): Promise<unknown> {
+  const modeles = [modeleIA(), MODELE_SECOURS].filter((m, i, t) => t.indexOf(m) === i);
+  let derniere: unknown;
+  for (const modele of modeles) {
+    try {
+      return await appelerModele(modele, opts);
+    } catch (e) {
+      derniere = e;
+      const repliable = e instanceof ErreurIA && e.code === "reponse" && /^HTTP (503|404)/.test(e.message);
+      if (!repliable) throw e;
+    }
+  }
+  throw derniere;
+}
+
+async function appelerModele(
+  modele: string,
+  opts: { consigne: string; contenu: string; schema: object },
+): Promise<unknown> {
   // On retire espaces et guillemets éventuels collés par erreur autour de la clé.
   const cle = process.env.GEMINI_API_KEY?.trim().replace(/^["']+|["']+$/g, "").trim();
   if (!cle) throw new ErreurIA("cle_absente", "Clé GEMINI_API_KEY absente.");
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modeleIA())}:generateContent`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modele)}:generateContent`;
 
   let reponse: Response;
   try {
