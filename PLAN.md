@@ -37,7 +37,7 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 - [x] 2.2 Extraction par Gemini (côté serveur), sortie JSON validée, compétences absentes du texte écartées par le code (tests)
 - [x] 2.3 Plafond de 20 analyses par jour (table `usage_log`, métadonnées uniquement)
 - [x] 2.4 Pages : liste des offres (accueil), ajout avec analyse, détail, suppression
-- [ ] 2.5 Test en ligne par Lucas (migration + clé Gemini sur Vercel) — non testé contre la vraie API Gemini (inaccessible depuis l'espace de travail de Claude)
+- [x] 2.5 Test en ligne par Lucas : analyse d'une vraie offre OK (2 déc. 2026). JALON 2 TERMINÉ.
 
 ## Jalon 3 — Matching + écarts
 
@@ -66,3 +66,5 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 - Plafond de dépense en euros remplacé par un plafond de 20 appels IA par jour (quota gratuit).
 - Limites de mots du texte d'offre : 20 000 caractères. Compétences extraites gardées seulement si elles figurent dans le texte de l'offre (zéro invention).
 - Logs : métadonnées uniquement, jamais de texte d'offre ou d'expérience.
+- Gemini : les clés d'AI Studio commencent par « AQ. » (nouveau format, fonctionne avec l'en-tête x-goog-api-key). Modèle principal gemini-3.8-flash ; si saturé (503) ou introuvable (404), bascule automatique sur gemini-3.5-flash-lite. Les noms de modèles gratuits changent : vérifier dans AI Studio si l'analyse échoue en 404.
+- À faire par Lucas : supprimer la clé Gemini apparue dans le chat et en créer une neuve (à mettre dans Vercel), désactiver les inscriptions Supabase.
