@@ -15,7 +15,7 @@ export class ErreurIA extends Error {
 }
 
 export function modeleIA(): string {
-  return process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  return process.env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
 }
 
 /** Envoie une consigne + un contenu, et renvoie le JSON demandé (non encore validé). */
