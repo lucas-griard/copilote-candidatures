@@ -14,7 +14,7 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 ## Jalon 0 — Mise en place (TERMINÉ le 9 nov. 2026)
 
 - [x] 0.1 Dépôt local : CLAUDE.md, PLAN.md, .gitignore, premier commit
-- [x] 0.2 Comptes : GitHub (lucas-griard), Supabase, Vercel, console Anthropic (0 $ de crédit : achat de 5 € avant le jalon 2)
+- [x] 0.2 Comptes : GitHub (lucas-griard), Supabase, Vercel, console Anthropic (non utilisée : projet sans frais, voir journal)
 - [x] 0.3 Projet Next.js + TypeScript + Tailwind (lint et build OK)
 - [x] 0.4 Supabase (région UE) + variables d'environnement
 - [x] 0.5 GitHub (privé) + Vercel + première page en ligne (« Base de données connectée » vérifié en ligne)
@@ -33,7 +33,11 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 
 ## Jalon 2 — Ajout d'offre + extraction
 
-- [ ] Saisie du texte, extraction (entreprise, poste, compétences, deadline, langue), plafond de dépense
+- [x] 2.1 Tables `offres` et `usage_log` (migration 0002, à exécuter dans Supabase : EN ATTENTE de Lucas)
+- [x] 2.2 Extraction par Gemini (côté serveur), sortie JSON validée, compétences absentes du texte écartées par le code (tests)
+- [x] 2.3 Plafond de 20 analyses par jour (table `usage_log`, métadonnées uniquement)
+- [x] 2.4 Pages : liste des offres (accueil), ajout avec analyse, détail, suppression
+- [ ] 2.5 Test en ligne par Lucas (migration + clé Gemini sur Vercel) — non testé contre la vraie API Gemini (inaccessible depuis l'espace de travail de Claude)
 
 ## Jalon 3 — Matching + écarts
 
@@ -58,5 +62,7 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 - Polices : pas de next/font/google (inaccessible depuis l'espace de travail de Claude) ; paquet npm ou fichiers locaux après le choix du design.
 - Connexion : modèle d'email Supabase non modifiable sans SMTP personnalisé (plan gratuit). On utilise donc la méthode « code » (/auth/callback) : le lien doit être ouvert dans le même navigateur. La route /auth/confirm (token_hash, marche d'un appareil à l'autre) est prête pour quand un SMTP sera branché. Inscriptions à désactiver dans Supabase après la création du compte de Lucas.
 - Supabase gratuit : le projet se met en pause après ~1 semaine sans activité (redémarrage ~5 min). À utiliser au moins une fois par semaine, et la veille de toute démo.
-- Rappel : acheter 5 € de crédit API (console Anthropic) avant le jalon 2 ; le compte est à 0 $.
+- Projet sans frais (demande de Lucas, 2 déc. 2026) : IA = Gemini gratuit (Google AI Studio) pour analyser les offres, dont le texte est public. Le fournisseur est isolé dans un seul fichier (src/lib/ia/gemini.ts). Pour la rédaction (jalon 4, avec les expériences de Lucas), choix à refaire : Gemini gratuit (données possiblement réutilisées par Google) ou copier-coller avec Claude.
+- Plafond de dépense en euros remplacé par un plafond de 20 appels IA par jour (quota gratuit).
+- Limites de mots du texte d'offre : 20 000 caractères. Compétences extraites gardées seulement si elles figurent dans le texte de l'offre (zéro invention).
 - Logs : métadonnées uniquement, jamais de texte d'offre ou d'expérience.

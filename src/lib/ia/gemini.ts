@@ -1,0 +1,67 @@
+import "server-only";
+
+// Seul fichier qui parle à l'IA. Pour changer de fournisseur (ex. Claude), on ne modifie que ce fichier.
+// La clé reste côté serveur : jamais envoyée au navigateur.
+
+export type CodeErreurIA = "cle_absente" | "limite" | "reseau" | "reponse";
+
+export class ErreurIA extends Error {
+  constructor(
+    public code: CodeErreurIA,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+export function modeleIA(): string {
+  return process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+}
+
+/** Envoie une consigne + un contenu, et renvoie le JSON demandé (non encore validé). */
+export async function appelerIAJson(opts: {
+  consigne: string;
+  contenu: string;
+  schema: object;
+}): Promise<unknown> {
+  const cle = process.env.GEMINI_API_KEY?.trim();
+  if (!cle) throw new ErreurIA("cle_absente", "Clé GEMINI_API_KEY absente.");
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modeleIA())}:generateContent`;
+
+  let reponse: Response;
+  try {
+    reponse = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": cle },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: opts.consigne }] },
+        contents: [{ role: "user", parts: [{ text: opts.contenu }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: opts.schema,
+          temperature: 0,
+        },
+      }),
+      signal: AbortSignal.timeout(30_000),
+    });
+  } catch {
+    throw new ErreurIA("reseau", "L'IA n'a pas répondu à temps.");
+  }
+
+  if (reponse.status === 429) throw new ErreurIA("limite", "Limite gratuite de l'IA atteinte.");
+  if (!reponse.ok) {
+    // On ne journalise que le code HTTP, jamais le contenu.
+    console.error("Appel IA refusé, code HTTP :", reponse.status);
+    throw new ErreurIA("reponse", `Erreur de l'IA (${reponse.status}).`);
+  }
+
+  try {
+    const json = await reponse.json();
+    const texte = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (typeof texte !== "string") throw new Error("vide");
+    return JSON.parse(texte);
+  } catch {
+    throw new ErreurIA("reponse", "Réponse de l'IA illisible.");
+  }
+}
