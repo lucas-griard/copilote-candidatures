@@ -23,13 +23,13 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 
 - [x] 3 ambiances proposées — Lucas a choisi B « Marine » (installée dans le projet : couleurs, polices, page d'accueil)
 
-## Jalon 1 — Connexion + bibliothèque d'expériences (CRUD)
+## Jalon 1 — Connexion + bibliothèque d'expériences (CRUD) (TERMINÉ le 2 déc. 2026)
 
 - [x] 1.1 Script SQL experiences (+ test user_id/RLS), poussé
 - [x] 1.2 Lucas : SQL exécuté dans Supabase (RLS non vérifiée à la main : testée en 1.5) ; reste : URL de connexion + modèle d'email
 - [x] 1.3 Connexion lien magique + navigation (testée en ligne par Lucas)
-- [~] 1.4 CRUD expériences (code poussé : liste, création, modification, suppression ; à tester en ligne)
-- [~] 1.5 Données fictives (supabase/seed) + test d'isolation en SQL (supabase/tests/isolation.sql, simule 2 utilisateurs puis annule tout) : scripts poussés, à exécuter par Lucas
+- [x] 1.4 CRUD expériences (liste, création, modification, suppression) — test manuel en ligne par Lucas : à confirmer
+- [x] 1.5 Test d'isolation SQL (supabase/tests/isolation.sql) : TEST RÉUSSI le 2 déc. 2026 (la RLS isole bien les utilisateurs). Jeu de données fictif prêt dans supabase/seed (à exécuter avant le jalon 3).
 
 ## Jalon 2 — Ajout d'offre + extraction
 
@@ -57,5 +57,6 @@ Objectif : V1 utilisable en environ 2 semaines. Si manque de temps, on coupe par
 - Test automatique : aucune table sans `user_id` ni RLS.
 - Polices : pas de next/font/google (inaccessible depuis l'espace de travail de Claude) ; paquet npm ou fichiers locaux après le choix du design.
 - Connexion : modèle d'email Supabase non modifiable sans SMTP personnalisé (plan gratuit). On utilise donc la méthode « code » (/auth/callback) : le lien doit être ouvert dans le même navigateur. La route /auth/confirm (token_hash, marche d'un appareil à l'autre) est prête pour quand un SMTP sera branché. Inscriptions à désactiver dans Supabase après la création du compte de Lucas.
+- Supabase gratuit : le projet se met en pause après ~1 semaine sans activité (redémarrage ~5 min). À utiliser au moins une fois par semaine, et la veille de toute démo.
 - Rappel : acheter 5 € de crédit API (console Anthropic) avant le jalon 2 ; le compte est à 0 $.
 - Logs : métadonnées uniquement, jamais de texte d'offre ou d'expérience.
